@@ -1,0 +1,216 @@
+{
+  "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+  "version": 1,
+  "newProjectRoot": "projects",
+  "projects": {
+    "frontend": {
+      "projectType": "application",
+      "schematics": {
+        "@schematics/angular:component": {
+          "style": "scss"
+        }
+      },
+      "root": "",
+      "sourceRoot": "src",
+      "prefix": "app",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:browser",
+          "options": {
+            "outputPath": "dist/frontend",
+            "index": "src/index.html",
+            "main": "src/main.ts",
+            "polyfills": [
+              "zone.js"
+            ],
+            "tsConfig": "tsconfig.app.json",
+            "inlineStyleLanguage": "scss",
+            "assets": [
+              "src/favicon.ico",
+              "src/assets"
+            ],
+            "styles": [
+              "src/styles.scss",
+              "node_modules/primeng/resources/primeng.min.css",
+              "node_modules/primeicons/primeicons.css",
+              "node_modules/primeflex/primeflex.css",
+              {
+                "input": "src/themes/aura-dark-amber.css",
+                "bundleName": "aura-dark-amber",
+                "inject": false
+              },
+              {
+                "input": "src/themes/aura-light-amber.css",
+                "bundleName": "aura-light-amber",
+                "inject": false
+              },
+              {
+                "input": "src/themes/aura-dark-blue.css",
+                "bundleName": "aura-dark-blue",
+                "inject": false
+              },
+              {
+                "input": "src/themes/aura-light-blue.css",
+                "bundleName": "aura-light-blue",
+                "inject": false
+              },
+              {
+                "input": "src/themes/aura-dark-cyan.css",
+                "bundleName": "aura-dark-cyan",
+                "inject": false
+              },
+              {
+                "input": "src/themes/aura-light-cyan.css",
+                "bundleName": "aura-light-cyan",
+                "inject": false
+              },
+              {
+                "input": "src/themes/aura-dark-green.css",
+                "bundleName": "aura-dark-green",
+                "inject": false
+              },
+              {
+                "input": "src/themes/aura-light-green.css",
+                "bundleName": "aura-light-green",
+                "inject": false
+              },
+              {
+                "input": "src/themes/aura-dark-indigo.css",
+                "bundleName": "aura-dark-indigo",
+                "inject": false
+              },
+              {
+                "input": "src/themes/aura-light-indigo.css",
+                "bundleName": "aura-light-indigo",
+                "inject": false
+              },
+              {
+                "input": "src/themes/aura-dark-lime.css",
+                "bundleName": "aura-dark-lime",
+                "inject": false
+              },
+              {
+                "input": "src/themes/aura-light-lime.css",
+                "bundleName": "aura-light-lime",
+                "inject": false
+              },
+              {
+                "input": "src/themes/aura-dark-noir.css",
+                "bundleName": "aura-dark-noir",
+                "inject": false
+              },
+              {
+                "input": "src/themes/aura-light-noir.css",
+                "bundleName": "aura-light-noir",
+                "inject": false
+              },
+              {
+                "input": "src/themes/aura-dark-pink.css",
+                "bundleName": "aura-dark-pink",
+                "inject": false
+              },
+              {
+                "input": "src/themes/aura-light-pink.css",
+                "bundleName": "aura-light-pink",
+                "inject": false
+              },
+              {
+                "input": "src/themes/aura-dark-purple.css",
+                "bundleName": "aura-dark-purple",
+                "inject": false
+              },
+              {
+                "input": "src/themes/aura-light-purple.css",
+                "bundleName": "aura-light-purple",
+                "inject": false
+              },
+              {
+                "input": "src/themes/aura-dark-teal.css",
+                "bundleName": "aura-dark-teal",
+                "inject": false
+              },
+              {
+                "input": "src/themes/aura-light-teal.css",
+                "bundleName": "aura-light-teal",
+                "inject": false
+              }
+            ],
+            "scripts": []
+          },
+          "configurations": {
+            "production": {
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "500kb",
+                  "maximumError": "1mb"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "2kb",
+                  "maximumError": "4kb"
+                }
+              ],
+              "outputHashing": "all"
+            },
+            "development": {
+              "buildOptimizer": false,
+              "optimization": false,
+              "vendorChunk": true,
+              "extractLicenses": false,
+              "sourceMap": true,
+              "namedChunks": true,
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.development.ts"
+                }
+              ]
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve": {
+          "builder": "@angular-devkit/build-angular:dev-server",
+          "configurations": {
+            "production": {
+              "browserTarget": "frontend:build:production"
+            },
+            "development": {
+              "browserTarget": "frontend:build:development"
+            }
+          },
+          "defaultConfiguration": "development"
+        },
+        "extract-i18n": {
+          "builder": "@angular-devkit/build-angular:extract-i18n",
+          "options": {
+            "browserTarget": "frontend:build"
+          }
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "polyfills": [
+              "zone.js",
+              "zone.js/testing"
+            ],
+            "tsConfig": "tsconfig.spec.json",
+            "inlineStyleLanguage": "scss",
+            "assets": [
+              "src/favicon.ico",
+              "src/assets"
+            ],
+            "styles": [
+              "src/styles.scss"
+            ],
+            "scripts": []
+          }
+        }
+      }
+    }
+  },
+  "cli": {
+    "analytics": false
+  }
+}
